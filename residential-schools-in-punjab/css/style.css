@@ -883,10 +883,11 @@ a {
 
 @media (max-width: 767.98px) {
   .acampus-designed-layout-slider {
-    width: 100%;
+    width: 100vw;
     height: auto;
     gap: 12px;
-    margin: 0;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
     padding: 18px 16px 26px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -905,8 +906,8 @@ a {
   .acampus-designed-layout-slide-card:not(.is-active) {
     height: 320px;
     min-width: 0;
-    flex: 0 0 calc(100vw - 48px);
-    max-width: 400px;
+    flex: 0 0 calc(100vw - 32px);
+    max-width: calc(100vw - 32px);
     padding: 18px;
     scroll-snap-align: start;
     border-radius: 16px;

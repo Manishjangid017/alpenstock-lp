@@ -85,20 +85,32 @@
     line-height: 28px;
   }
   .acampus-card-description {
-    font-size: 15px;
+    font-size: 12px;
     line-height: 26px;
     width: 100%;
   }
   .acampus-card-action {
     display: inline-flex;
+    width: 32px;
+    height: 32px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .acampus-designed-layout-slide-card:not(.is-active) .acampus-card-action {
+    right: 16px;
+    bottom: 16px;
+  }
+  .acampus-card-action i {
+    font-size: 9px;
   }
   .acampus-designed-layout-slide-card,
   .acampus-designed-layout-slide-card.is-active,
   .acampus-designed-layout-slide-card:not(.is-active) {
     height: 320px !important;
     padding: 18px !important;
-    flex: 0 0 calc(100vw - 48px) !important;
-    max-width: 400px !important;
+    flex: 0 0 calc(100vw - 32px) !important;
+    max-width: calc(100vw - 32px) !important;
   }
   .residential-life {
     padding: 60px 0px;

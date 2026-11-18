@@ -452,14 +452,13 @@
                   />
                 </div>
                 <div class="lead-form__field">
-                  <label for="lead-email" class="lead-form__label">Email<span class="required-star">*</span></label>
+                  <label for="lead-email" class="lead-form__label">Email</label>
                   <input
                     type="email"
                     id="lead-email"
                     name="email"
                     class="lead-form__input"
                     placeholder="Enter your email"
-                    required
                     autocomplete="email"
                   />
                 </div>
@@ -490,8 +489,8 @@
                   </div>
                 </div>
                 <div class="lead-form__field">
-                  <label for="lead-class" class="lead-form__label">Class Applying For<span class="required-star">*</span></label>
-                  <select id="lead-class" name="class_applying_for" class="lead-form__select" required>
+                  <label for="lead-class" class="lead-form__label">Class Applying For</label>
+                  <select id="lead-class" name="class_applying_for" class="lead-form__select">
                     <option value="" disabled selected>Select class</option>
                     <option value="Grade 1-2">Grade 1-2</option>
                     <option value="Grade 3-5">Grade 3-5</option>
@@ -1404,14 +1403,8 @@
         var city = form.city.value.trim();
         var classFor = form.class_applying_for.value;
 
-        if (!name || !email || !phone || !city || !classFor) {
+        if (!name || !email || !phone || !city) {
           showError('Please fill in all required fields.');
-          return;
-        }
-
-        var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRe.test(email)) {
-          showError('Please enter a valid email address.');
           return;
         }
 

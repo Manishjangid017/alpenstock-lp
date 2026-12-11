@@ -189,6 +189,193 @@
   font-size: 11px;
 }
 
+    /* ── Director Video Button ── */
+    /* ── Director Video Button ── */
+    .director-video-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #14244D;
+      border: none;
+      border-radius: 100px;
+      padding: 7px 22px 7px 7px;
+      cursor: pointer;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 4px 18px rgba(20, 36, 77, 0.35);
+    }
+
+    /* Shimmer sweep */
+    .director-video-btn::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0;
+      left: -80%;
+      width: 50%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+      transform: skewX(-15deg);
+      animation: dvb-shimmer 2.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes dvb-shimmer {
+      0%, 55% { left: -80%; }
+      100%     { left: 140%; }
+    }
+
+    .director-video-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(20, 36, 77, 0.45);
+    }
+
+    /* Icon circle */
+    .dvb-icon-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #FFDB47;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    /* Two staggered ripple rings */
+    .dvb-play-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 219, 71, 0.9);
+      animation: dvb-ripple 2s ease-out infinite;
+    }
+    .dvb-play-ring::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 219, 71, 0.6);
+      animation: dvb-ripple 2s ease-out 0.65s infinite;
+    }
+    @keyframes dvb-ripple {
+      0%   { transform: scale(1);   opacity: 1; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+
+    /* Play icon */
+    .dvb-play-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 13px;
+      color: #14244D;
+      margin-left: 2px;
+      transition: transform 0.22s ease;
+    }
+    .director-video-btn:hover .dvb-play-icon {
+      transform: scale(1.25);
+    }
+
+    /* Text lines */
+    .dvb-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1px;
+    }
+    .dvb-text-top {
+      font-family: "General Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFDB47;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+    .dvb-text-bottom {
+      font-family: "General Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.25;
+    }
+
+    /* ── Director Video Modal / Overlay ── */
+    .director-video-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(10, 16, 36, 0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+    }
+    .director-video-overlay.is-open {
+      display: flex;
+    }
+
+    .director-video-modal {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0a1024;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+      animation: dvb-modal-in 0.3s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+    }
+    @keyframes dvb-modal-in {
+      from { opacity: 0; transform: scale(0.88) translateY(24px); }
+      to   { opacity: 1; transform: scale(1)    translateY(0); }
+    }
+
+    /* Vertical / portrait ratio for YouTube Shorts style */
+    .director-video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+    }
+    .director-video-player {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Close button */
+    .director-video-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 10;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(20, 36, 77, 0.75);
+      color: #FFDB47;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .director-video-close:hover {
+      background: #14244D;
+    }
+
+    @media (max-width: 480px) {
+      .director-video-modal {
+        max-width: calc(100vw - 32px);
+        border-radius: 16px;
+      }
+    }
+
     /* ── Video Thumbnail & Modal ── */
     .why-choose-video-thumb {
       position: relative;
@@ -850,7 +1037,38 @@
                 <div class="preparing-layout-card-btns">
                   <a href="#" class="apply-for-admission">Apply for Admission <i
                       class="fa-solid fa-arrow-right ms-2"></i></a>
-                  <a href="#" class="bookavisit">Book a Campus Visit</a>
+                  <!-- Video play button -->
+                  <button type="button" class="director-video-btn" id="directorVideoBtn" aria-label="Watch the short film">
+                    <span class="dvb-icon-wrap" aria-hidden="true">
+                      <span class="dvb-play-ring"></span>
+                      <i class="fa-solid fa-play dvb-play-icon"></i>
+                    </span>
+                    <span class="dvb-text">
+                      <span class="dvb-text-top">Hear His Vision</span>
+                      <span class="dvb-text-bottom">Watch the short film</span>
+                    </span>
+                  </button>
+
+                  <!-- Director Video Modal -->
+                  <div class="director-video-overlay" id="directorVideoOverlay" role="dialog" aria-modal="true" aria-label="Director vision video">
+                    <div class="director-video-modal">
+                      <button class="director-video-close" id="directorVideoClose" aria-label="Close video">
+                        <i class="fa-solid fa-xmark"></i>
+                      </button>
+                      <div class="director-video-wrap">
+                        <video
+                          id="directorVideo"
+                          class="director-video-player"
+                          playsinline
+                          controls
+                          preload="none"
+                          poster="image/thumbnail-img.webp"
+                        >
+                          <source src="image/alpenstock-popup-video.mp4" type="video/mp4">
+                        </video>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1473,7 +1691,39 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="javascript/javascript.js"></script>
 <script>
-  // Auto-play video on modal open, pause & reset on close
+  // Director video popup
+  (function () {
+    var btn     = document.getElementById('directorVideoBtn');
+    var overlay = document.getElementById('directorVideoOverlay');
+    var closeBtn = document.getElementById('directorVideoClose');
+    var video   = document.getElementById('directorVideo');
+    if (!btn || !overlay || !video) return;
+
+    function openModal() {
+      overlay.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      video.play();
+    }
+    function closeModal() {
+      overlay.classList.remove('is-open');
+      document.body.style.overflow = '';
+      video.pause();
+      video.currentTime = 0;
+    }
+
+    btn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+
+    // Click outside modal box to close
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closeModal();
+    });
+
+    // Esc key to close
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeModal();
+    });
+  })();
   (function () {
     var modalEl = document.getElementById('videoModal');
     var video   = document.getElementById('schoolVideo');

@@ -1542,6 +1542,15 @@ a {
   .preparing-layout-card-btns {
     gap: 10px;
     margin-top: 20px;
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: 24px;
+  }
+
+  .apply-for-admission,
+  .director-video-btn {
+    width: 100%;
+    justify-content: center;
   }
 
   .preparing-layout-card-img {
@@ -1575,9 +1584,16 @@ a {
   }
 
   .apply-for-admission,
+  .director-video-btn,
   .bookavisit {
     font-size: 13px;
     padding: 11px 20px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .director-video-btn {
+    padding: 6px 16px 6px 6px;
   }
 }
 
